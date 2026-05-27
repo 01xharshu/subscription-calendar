@@ -54,7 +54,7 @@ export default function AddSubscriptionModal({ isOpen, onClose, onSave }) {
 
         <div className={styles.formGroup}>
           <div className={styles.priceInputWrapper}>
-            <span className={styles.currencyPrefix}>$</span>
+            <span className={styles.currencyPrefix}>€</span>
             <input 
               type="number" 
               className={`${styles.input} ${styles.priceInput}`} 

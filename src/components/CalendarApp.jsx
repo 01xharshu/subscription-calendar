@@ -1,54 +1,74 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import Header from './Header';
-import CalendarGrid from './CalendarGrid';
+import CalendarCard from './CalendarCard';
+import SubscriptionCard from './SubscriptionCard';
 import AddSubscriptionModal from './AddSubscriptionModal';
 import styles from './CalendarApp.module.css';
-
-import { Plus, Code, Sun } from 'lucide-react';
+import { Plus } from 'lucide-react';
+import { getDate, getMonth, isSameDay } from 'date-fns';
 
 export default function CalendarApp() {
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [subscriptions, setSubscriptions] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  
+  // Default mock data to match the mockup
+  const [subscriptions, setSubscriptions] = useState([
+    {
+      id: 'mock-1',
+      name: 'Apple TV+',
+      price: 6.99,
+      frequency: 'monthly',
+      billingDate: '2022-02-15'
+    }
+  ]);
+  
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load from local storage on mount
   useEffect(() => {
-    const saved = localStorage.getItem('subscriptions');
+    const saved = localStorage.getItem('subscriptions_v2');
     if (saved) {
       try {
         setSubscriptions(JSON.parse(saved));
       } catch (e) {
-        console.error("Failed to parse subscriptions from local storage", e);
+        console.error("Failed to parse", e);
       }
     }
     setIsLoaded(true);
   }, []);
 
-  // Save to local storage on change
   useEffect(() => {
     if (isLoaded) {
-      localStorage.setItem('subscriptions', JSON.stringify(subscriptions));
+      localStorage.setItem('subscriptions_v2', JSON.stringify(subscriptions));
     }
   }, [subscriptions, isLoaded]);
-
-  // Calculate total monthly cost
-  // Assume we have prices and frequencies. For now just standard sum.
-  const totalMonthlyCost = subscriptions.reduce((acc, sub) => {
-    let cost = Number(sub.price) || 0;
-    if (sub.frequency === 'yearly') {
-      cost = cost / 12;
-    }
-    return acc + cost;
-  }, 0);
 
   const handleAddSubscription = (newSub) => {
     setSubscriptions([...subscriptions, newSub]);
   };
 
-  if (!isLoaded) return null; // Avoid hydration mismatch
+  const handleDeleteSubscription = (id) => {
+    setSubscriptions(subscriptions.filter(sub => sub.id !== id));
+  };
+
+  const filteredSubscriptions = subscriptions.filter(sub => {
+    if (!sub.billingDate) return false;
+    const subDate = new Date(sub.billingDate);
+    
+    // For monthly, match the day of the month
+    if (sub.frequency === 'monthly') {
+      return getDate(subDate) === getDate(selectedDate);
+    }
+    
+    // For yearly, match day and month
+    if (sub.frequency === 'yearly') {
+      return getDate(subDate) === getDate(selectedDate) && getMonth(subDate) === getMonth(selectedDate);
+    }
+
+    return isSameDay(subDate, selectedDate);
+  });
+
+  if (!isLoaded) return null;
 
   return (
     <div className={styles.appContainer}>
@@ -59,31 +79,27 @@ export default function CalendarApp() {
       </div>
 
       <div className={styles.content}>
-        <Header 
-          currentDate={currentDate} 
-          setCurrentDate={setCurrentDate} 
-          totalMonthlyCost={totalMonthlyCost}
-        />
-        
-        <CalendarGrid 
-          currentDate={currentDate} 
+        <CalendarCard 
+          selectedDate={selectedDate} 
+          onSelectDate={setSelectedDate} 
           subscriptions={subscriptions}
         />
-
-        <div className={styles.largeTitleContainer}>
-          <h1 className={styles.largeTitle}>
-            Subscription <span className={styles.italicTracker}>Tracker</span>
-          </h1>
+        
+        <div className={styles.subscriptionsList}>
+          {filteredSubscriptions.length > 0 ? (
+            filteredSubscriptions.map(sub => (
+              <SubscriptionCard 
+                key={sub.id} 
+                subscription={sub} 
+                onDelete={handleDeleteSubscription}
+              />
+            ))
+          ) : (
+            <div className={styles.emptyState}>
+              No subscriptions due on this date.
+            </div>
+          )}
         </div>
-      </div>
-
-      <div className={styles.footerGlobal}>
-        built by <span className={styles.highlight}>sachi</span>
-      </div>
-
-      <div className={styles.bottomRightGlobal}>
-        <button className={styles.iconBtnMinimal}><Code size={18} /></button>
-        <button className={styles.iconBtnMinimal}><Sun size={18} /></button>
       </div>
 
       <AddSubscriptionModal 

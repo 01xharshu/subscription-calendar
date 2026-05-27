@@ -2,9 +2,8 @@
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  position: relative;
+  align-items: flex-start;
+  padding: 4rem 1rem;
 }
 
 .topRightGlobal {
@@ -34,63 +33,27 @@
 
 .content {
   width: 100%;
-  max-width: 440px; /* More minimal narrow width */
+  max-width: 380px;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  margin-bottom: 2rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
-.largeTitleContainer {
+.subscriptionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.emptyState {
   text-align: center;
-  margin-top: 3rem;
-}
-
-.largeTitle {
-  font-size: 3.5rem;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  color: var(--text-primary);
-  line-height: 1.1;
-  margin: 0;
-}
-
-.italicTracker {
-  font-style: italic;
-  font-weight: 400;
-  opacity: 0.8;
-  letter-spacing: -0.02em;
-}
-
-.footerGlobal {
-  position: absolute;
-  bottom: 2rem;
-  left: 2rem;
-  font-size: 0.8rem;
+  padding: 2rem;
   color: var(--text-secondary);
-}
-
-.highlight {
-  color: var(--text-primary);
-  text-decoration: underline;
-}
-
-.bottomRightGlobal {
-  position: absolute;
-  bottom: 2rem;
-  right: 2rem;
-  display: flex;
-  gap: 1.5rem;
-}
-
-.iconBtnMinimal {
-  color: var(--text-secondary);
-  transition: color 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.iconBtnMinimal:hover {
-  color: var(--text-primary);
+  font-size: 0.875rem;
+  background-color: transparent;
+  border: 1px dashed var(--border-color);
+  border-radius: 20px;
 }

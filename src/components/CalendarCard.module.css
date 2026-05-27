@@ -1,0 +1,105 @@
+.card {
+  background-color: var(--bg-card);
+  border-radius: 28px;
+  padding: 1.5rem 1.5rem 2rem 1.5rem;
+  box-shadow: var(--shadow-card);
+  border: var(--border-subtle);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.navBtn {
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  transition: opacity 0.2s;
+}
+
+.navBtn:hover {
+  opacity: 0.6;
+}
+
+.monthTitle {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 1rem;
+}
+
+.weekDay {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 1rem;
+  column-gap: 0;
+}
+
+.dayBtn {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  border-radius: 50%; /* Circle shape for the selected state */
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  position: relative;
+  max-width: 44px;
+  margin: 0 auto; /* Center in grid cell */
+}
+
+.dayBtn:hover:not(.selectedDay) {
+  background-color: var(--bg-highlight);
+}
+
+.dayBtn:active:not(.selectedDay) {
+  transform: scale(0.92);
+  background-color: #d1d1d6; /* iOS system gray 4 */
+}
+
+.dimmedDay {
+  color: var(--text-dimmed);
+}
+
+.selectedDay {
+  background-color: var(--text-primary);
+  color: var(--bg-card);
+  font-weight: 600;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dotIndicator {
+  position: absolute;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-monthly); /* Using cyan for the indicator */
+  border-radius: 50%;
+}
+
+.selectedDay .dotIndicator {
+  background-color: var(--bg-card); /* White dot if selected */
+}
