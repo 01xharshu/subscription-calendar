@@ -1,0 +1,84 @@
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.weekDayCell {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 0.25rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.dayCell {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background-color: transparent;
+  aspect-ratio: 1;
+  transition: background-color 0.2s ease;
+}
+
+.active {
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.active:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.dimmed {
+  border: none;
+  background-color: rgba(0, 0, 0, 0.02);
+  color: #9ca3af; /* lighter grey for dimmed text in light mode */
+}
+
+.dateNumber {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dotsContainer {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 60%;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.monthlyDot {
+  background-color: var(--accent-monthly);
+}
+
+.yearlyDot {
+  background-color: var(--accent-yearly);
+}

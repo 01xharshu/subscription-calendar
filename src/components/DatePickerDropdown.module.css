@@ -1,0 +1,81 @@
+.dropdownContainer {
+  position: absolute;
+  bottom: 110%; /* Show above the input */
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.navBtn {
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 4px;
+}
+
+.navBtn:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.monthLabel {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.5rem;
+}
+
+.weekDay {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.dayBtn {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.dayBtn:hover:not(.selectedDay) {
+  background-color: var(--bg-tertiary);
+}
+
+.dimmedDay {
+  color: var(--border-color);
+}
+
+.selectedDay {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 500;
+}

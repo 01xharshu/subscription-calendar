@@ -1,0 +1,96 @@
+.appContainer {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.topRightGlobal {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.addBtn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.content {
+  width: 100%;
+  max-width: 440px; /* More minimal narrow width */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.largeTitleContainer {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.largeTitle {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.italicTracker {
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.8;
+  letter-spacing: -0.02em;
+}
+
+.footerGlobal {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.highlight {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.bottomRightGlobal {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.iconBtnMinimal {
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconBtnMinimal:hover {
+  color: var(--text-primary);
+}
